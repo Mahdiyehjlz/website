@@ -1,754 +1,1229 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AutoRobo by MJ — Automation & Robotics Engineering</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>AutoRobo by MJ — Project Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f0f4ff;
+  --surface:#ffffff;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --radius:20px;
+  --c1:#0891b2;--c1l:rgba(8,145,178,.12);--c1g:linear-gradient(135deg,#0891b2,#06b6d4);
+  --c2:#7c3aed;--c2l:rgba(124,58,237,.12);--c2g:linear-gradient(135deg,#7c3aed,#a78bfa);
+  --c3:#4f46e5;--c3l:rgba(79,70,229,.12);--c3g:linear-gradient(135deg,#4f46e5,#818cf8);
+  --c4:#d97706;--c4l:rgba(217,119,6,.12);--c4g:linear-gradient(135deg,#d97706,#fbbf24);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh}
 
-    :root {
-      --bg: #f7f8fc;
-      --surface: #ffffff;
-      --accent: #4f46e5;
-      --accent2: #06b6d4;
-      --accent3: #f59e0b;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --radius: 20px;
-    }
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:.9rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(240,244,255,.88);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;
+  background:linear-gradient(135deg,var(--c3),var(--c1));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;
+}
+.nav-right{display:flex;align-items:center;gap:1.2rem}
+.nav-back{
+  display:none;align-items:center;gap:.4rem;
+  background:transparent;border:1.5px solid var(--border);
+  padding:.4rem 1rem;border-radius:99px;font-size:.85rem;font-weight:600;
+  color:var(--muted);cursor:pointer;transition:all .2s;
+}
+.nav-back:hover{border-color:var(--c3);color:var(--c3)}
+.nav-back.visible{display:flex}
+.nav-gh{
+  background:var(--text);color:#fff;padding:.45rem 1.1rem;border-radius:99px;
+  font-size:.82rem;font-weight:600;text-decoration:none;
+  transition:transform .2s,box-shadow .2s;
+}
+.nav-gh:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(15,23,42,.25)}
 
-    html { scroll-behavior: smooth; }
+/* ── VIEWS ── */
+.view{display:none;min-height:100vh;padding-top:64px}
+.view.active{display:block}
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      overflow-x: hidden;
-    }
+/* ── HERO ── */
+#hero-view{
+  display:flex;flex-direction:column;
+  background:var(--bg);
+}
+.hero{
+  min-height:92vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:5rem 2rem 3rem;text-align:center;position:relative;overflow:hidden;
+}
+#hero-canvas{position:absolute;inset:0;z-index:0;opacity:.5}
+.hero-content{position:relative;z-index:1;max-width:860px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(79,70,229,.1);border:1px solid rgba(79,70,229,.2);
+  padding:.35rem 1rem;border-radius:99px;
+  font-size:.75rem;font-weight:700;color:var(--c3);letter-spacing:.06em;
+  margin-bottom:1.5rem;text-transform:uppercase;
+}
+.pulse{width:7px;height:7px;background:var(--c1);border-radius:50%;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(1.5)}}
+.hero h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(2.4rem,5.5vw,4.6rem);font-weight:700;line-height:1.1;
+  margin-bottom:1.2rem;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--c3),var(--c1));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-sub{font-size:1.1rem;color:var(--muted);line-height:1.75;max-width:600px;margin:0 auto 1rem}
+.hero-meta{font-size:.88rem;color:var(--muted);margin-bottom:2.5rem}
+.hero-meta a{color:var(--c3);text-decoration:none}
+.hero-meta a:hover{text-decoration:underline}
+.scroll-cta{
+  display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  color:var(--muted);font-size:.78rem;letter-spacing:.05em;margin-top:1rem;
+  animation:float 2.5s ease-in-out infinite;cursor:pointer;
+  border:none;background:transparent;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
 
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      padding: 1rem 2rem;
-      display: flex; align-items: center; justify-content: space-between;
-      background: rgba(247,248,252,0.85);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700; font-size: 1.25rem;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a { text-decoration: none; color: var(--muted); font-size: .9rem; font-weight: 500; transition: color .2s; }
-    .nav-links a:hover { color: var(--accent); }
-    .nav-cta {
-      background: var(--accent); color: #fff; border: none;
-      padding: .55rem 1.25rem; border-radius: 99px;
-      font-weight: 600; font-size: .9rem; cursor: pointer;
-      text-decoration: none; transition: transform .2s, box-shadow .2s;
-    }
-    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(79,70,229,.35); }
+/* ── CATEGORIES SECTION ── */
+.categories-section{
+  padding:3rem 2rem 5rem;max-width:1280px;margin:0 auto;
+}
+.section-eyebrow{
+  text-align:center;margin-bottom:3rem;
+}
+.section-label{
+  font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--c3);margin-bottom:.6rem;display:block;
+}
+.section-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(1.6rem,3vw,2.4rem);font-weight:700;margin-bottom:.6rem;
+}
+.section-sub{color:var(--muted);font-size:.97rem}
 
-    /* ── HERO ── */
-    .hero {
-      min-height: 100vh;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 7rem 2rem 4rem;
-      position: relative; overflow: hidden;
-      text-align: center;
-    }
-    #hero-canvas {
-      position: absolute; inset: 0; z-index: 0;
-      opacity: .55;
-    }
-    .hero-content { position: relative; z-index: 1; max-width: 820px; }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: .5rem;
-      background: linear-gradient(135deg,rgba(79,70,229,.12),rgba(6,182,212,.12));
-      border: 1px solid rgba(79,70,229,.25);
-      padding: .4rem 1rem; border-radius: 99px;
-      font-size: .8rem; font-weight: 600; color: var(--accent);
-      margin-bottom: 1.5rem; letter-spacing: .04em;
-    }
-    .hero-badge span { width: 7px; height: 7px; background: var(--accent2); border-radius: 50%; animation: pulse 1.6s infinite; }
-    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.4)} }
-    .hero h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.6rem, 6vw, 5rem); font-weight: 700; line-height: 1.1;
-      margin-bottom: 1.2rem;
-    }
-    .hero h1 em {
-      font-style: normal;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .hero p {
-      font-size: 1.15rem; color: var(--muted); line-height: 1.7; max-width: 580px; margin: 0 auto 2.5rem;
-    }
-    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #6366f1);
-      color: #fff; padding: .8rem 2rem; border-radius: 99px;
-      font-weight: 600; font-size: 1rem; text-decoration: none;
-      box-shadow: 0 8px 28px rgba(79,70,229,.38);
-      transition: transform .2s, box-shadow .2s;
-    }
-    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(79,70,229,.45); }
-    .btn-ghost {
-      background: transparent; color: var(--accent);
-      border: 2px solid var(--accent); padding: .8rem 2rem;
-      border-radius: 99px; font-weight: 600; font-size: 1rem;
-      text-decoration: none; transition: background .2s, color .2s, transform .2s;
-    }
-    .btn-ghost:hover { background: var(--accent); color: #fff; transform: translateY(-3px); }
+.cat-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1.8rem;
+}
+.cat-card{
+  background:var(--surface);border-radius:var(--radius);
+  border:2px solid var(--border);
+  overflow:hidden;cursor:pointer;
+  display:flex;flex-direction:column;
+  min-height:340px;
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+  position:relative;
+}
+.cat-card:hover{transform:translateY(-8px);box-shadow:0 24px 64px rgba(0,0,0,.12)}
+.cat-card[data-cat="1"]:hover{border-color:var(--c1);box-shadow:0 24px 64px rgba(8,145,178,.2)}
+.cat-card[data-cat="2"]:hover{border-color:var(--c2);box-shadow:0 24px 64px rgba(124,58,237,.2)}
+.cat-card[data-cat="3"]:hover{border-color:var(--c3);box-shadow:0 24px 64px rgba(79,70,229,.2)}
+.cat-card[data-cat="4"]:hover{border-color:var(--c4);box-shadow:0 24px 64px rgba(217,119,6,.2)}
 
-    .scroll-indicator {
-      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
-      display: flex; flex-direction: column; align-items: center; gap: .4rem;
-      z-index: 1; color: var(--muted); font-size: .78rem; letter-spacing: .05em;
-      animation: float 2.5s ease-in-out infinite;
-    }
-    @keyframes float { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
-    .scroll-indicator svg { opacity: .5; }
+.cat-visual{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#0f172a,#1e1b4b);
+  min-height:200px;position:relative;overflow:hidden;
+}
+.cat-info{padding:1.6rem 1.8rem}
+.cat-num{
+  font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:.4rem;opacity:.6;
+}
+.cat-name{
+  font-family:'Space Grotesk',sans-serif;font-size:1.25rem;font-weight:700;
+  margin-bottom:.3rem;
+}
+.cat-count{font-size:.82rem;color:var(--muted);margin-bottom:1rem}
+.cat-cta{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-size:.85rem;font-weight:600;border:none;background:transparent;
+  cursor:pointer;padding:0;transition:gap .2s;
+}
+.cat-card[data-cat="1"] .cat-num,.cat-card[data-cat="1"] .cat-cta{color:var(--c1)}
+.cat-card[data-cat="2"] .cat-num,.cat-card[data-cat="2"] .cat-cta{color:var(--c2)}
+.cat-card[data-cat="3"] .cat-num,.cat-card[data-cat="3"] .cat-cta{color:var(--c3)}
+.cat-card[data-cat="4"] .cat-num,.cat-card[data-cat="4"] .cat-cta{color:var(--c4)}
+.cat-card:hover .cat-cta{gap:.7rem}
 
-    /* ── STATS BAR ── */
-    .stats-bar {
-      display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
-      padding: 2.5rem 2rem;
-      background: var(--surface);
-      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-    }
-    .stat { text-align: center; }
-    .stat-num {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2rem; font-weight: 700;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .stat-label { font-size: .8rem; color: var(--muted); margin-top: .2rem; font-weight: 500; }
+/* ── PROJECTS VIEW ── */
+#projects-view{background:var(--bg)}
+.projects-header{
+  padding:3rem 2rem 2rem;max-width:1200px;margin:0 auto;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:2rem;flex-wrap:wrap;
+}
+.cat-hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.35rem .9rem;border-radius:99px;
+  font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:.8rem;
+}
+.projects-header h2{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;margin-bottom:.6rem;
+}
+.projects-header p{color:var(--muted);font-size:.97rem;max-width:540px;line-height:1.7}
 
-    /* ── SECTIONS ── */
-    section { padding: 6rem 2rem; }
-    .section-label {
-      display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .12em;
-      text-transform: uppercase; color: var(--accent);
-      margin-bottom: .8rem;
-    }
-    .section-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700;
-      line-height: 1.15; margin-bottom: 1rem;
-    }
-    .section-sub { color: var(--muted); font-size: 1.05rem; line-height: 1.7; max-width: 560px; }
-    .section-header { margin-bottom: 4rem; }
+.projects-list{
+  padding:0 2rem 5rem;max-width:1200px;margin:0 auto;
+  display:grid;gap:2rem;
+}
 
-    /* ── PROJECT CARDS ── */
-    .projects-grid {
-      display: grid; gap: 3rem; max-width: 1200px; margin: 0 auto;
-    }
+/* Project card */
+.proj-card{
+  background:var(--surface);border-radius:var(--radius);
+  border:1px solid var(--border);
+  overflow:hidden;
+  display:grid;grid-template-columns:340px 1fr;
+  min-height:320px;
+  box-shadow:0 2px 16px rgba(0,0,0,.05);
+  transition:box-shadow .3s,transform .3s;
+  opacity:0;transform:translateY(28px);
+  animation:slideIn .5s forwards;
+}
+@keyframes slideIn{to{opacity:1;transform:translateY(0)}}
+.proj-card:nth-child(2){animation-delay:.1s}
+.proj-card:nth-child(3){animation-delay:.2s}
+.proj-card:nth-child(4){animation-delay:.3s}
+.proj-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,.1)}
 
-    .project-card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      display: grid; grid-template-columns: 1fr 1fr;
-      min-height: 540px;
-      box-shadow: 0 4px 24px rgba(0,0,0,.06);
-      transition: box-shadow .3s, transform .3s;
-    }
-    .project-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,.12); }
-    .project-card.reverse { direction: rtl; }
-    .project-card.reverse > * { direction: ltr; }
+.proj-visual{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#0f172a,#1e1b4b);
+  display:flex;align-items:center;justify-content:center;min-height:300px;
+}
+.proj-body{padding:2rem 2.2rem;display:flex;flex-direction:column;justify-content:space-between}
+.proj-tag{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.28rem .8rem;border-radius:99px;
+  font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  margin-bottom:1rem;width:fit-content;
+}
+.proj-title{
+  font-family:'Space Grotesk',sans-serif;font-size:1.25rem;font-weight:700;
+  line-height:1.25;margin-bottom:.75rem;
+}
+.proj-desc{color:var(--muted);font-size:.88rem;line-height:1.72;margin-bottom:1.2rem}
 
-    .project-visual {
-      position: relative; overflow: hidden;
-      background: linear-gradient(135deg, #0f172a, #1e1b4b);
-      display: flex; align-items: center; justify-content: center;
-      min-height: 400px;
-    }
+.proj-pills{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.4rem}
+.pill{
+  background:var(--bg);border:1px solid var(--border);
+  padding:.22rem .65rem;border-radius:99px;
+  font-size:.72rem;font-weight:600;color:var(--muted);
+}
+.proj-outcome{
+  background:var(--bg);border-radius:12px;padding:1rem 1.1rem;
+  border-left:3px solid;
+  font-size:.82rem;color:var(--text);line-height:1.65;margin-bottom:1.2rem;
+}
+.proj-outcome strong{font-weight:600;display:block;margin-bottom:.2rem;font-size:.75rem;letter-spacing:.05em;text-transform:uppercase}
+.proj-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
+.proj-gh{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.5rem 1.2rem;border-radius:99px;
+  font-size:.82rem;font-weight:600;text-decoration:none;
+  color:#fff;transition:transform .2s,box-shadow .2s;
+}
+.proj-gh:hover{transform:translateY(-2px)}
 
-    /* YOLO visualization */
-    .yolo-scene {
-      width: 100%; height: 100%; position: relative;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .yolo-frame {
-      width: 320px; height: 240px; position: relative;
-      border: 2px solid rgba(6,182,212,.4);
-      border-radius: 8px; overflow: hidden;
-    }
-    .yolo-bg {
-      width: 100%; height: 100%;
-      background: linear-gradient(135deg,#0c1445,#0f172a,#051124);
-      position: relative;
-    }
-    /* animated scan line */
-    .scan-line {
-      position: absolute; left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg,transparent,rgba(6,182,212,.8),transparent);
-      animation: scanDown 2.8s linear infinite;
-    }
-    @keyframes scanDown { 0%{top:0} 100%{top:100%} }
+/* ── CANVAS ANIMATIONS ── */
+canvas{display:block}
 
-    /* bounding boxes */
-    .bbox {
-      position: absolute; border: 2px solid;
-      border-radius: 4px;
-      animation: bboxAppear .4s ease forwards;
-    }
-    .bbox::before {
-      content: attr(data-label);
-      position: absolute; top: -22px; left: -2px;
-      font-size: 10px; font-weight: 700; font-family: monospace;
-      padding: 2px 6px; border-radius: 3px;
-      white-space: nowrap;
-    }
-    .bbox-1 { border-color: #06b6d4; top:18%; left:12%; width:30%; height:42%; animation-delay:.2s; }
-    .bbox-1::before { background: #06b6d4; color: #fff; content: "Person 98%"; }
-    .bbox-2 { border-color: #f59e0b; top:30%; left:52%; width:35%; height:38%; animation-delay:.6s; }
-    .bbox-2::before { background: #f59e0b; color: #fff; content: "Robot 94%"; }
-    .bbox-3 { border-color: #a78bfa; top:58%; left:22%; width:22%; height:28%; animation-delay:1s; }
-    .bbox-3::before { background: #a78bfa; color: #fff; content: "Tool 87%"; }
-    @keyframes bboxAppear { from{opacity:0;transform:scale(.9)} to{opacity:1;transform:scale(1)} }
+/* ── ANIMATIONS: category visuals ── */
+.vis-label{
+  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
+  font-size:10px;font-family:monospace;color:rgba(255,255,255,.35);
+  white-space:nowrap;letter-spacing:.08em;
+}
 
-    /* corner decorations */
-    .corner { position: absolute; width: 12px; height: 12px; border-color: rgba(6,182,212,.7); border-style: solid; }
-    .corner-tl { top:8px; left:8px; border-width: 2px 0 0 2px; }
-    .corner-tr { top:8px; right:8px; border-width: 2px 2px 0 0; }
-    .corner-bl { bottom:8px; left:8px; border-width: 0 0 2px 2px; }
-    .corner-br { bottom:8px; right:8px; border-width: 0 2px 2px 0; }
+/* ── FOOTER ── */
+footer{
+  background:#0f172a;color:rgba(255,255,255,.45);
+  padding:2.5rem 2rem;text-align:center;
+}
+.footer-logo{
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.2rem;
+  background:linear-gradient(135deg,var(--c3),var(--c1));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:.5rem;
+}
+.footer-links{display:flex;justify-content:center;gap:2rem;margin:.8rem 0;flex-wrap:wrap}
+.footer-links a{color:rgba(255,255,255,.35);text-decoration:none;font-size:.85rem;transition:color .2s}
+.footer-links a:hover{color:var(--c1)}
+.footer-copy{font-size:.78rem;margin-top:.8rem}
 
-    .fps-badge {
-      position: absolute; top: 12px; right: 12px;
-      background: rgba(6,182,212,.15); border: 1px solid rgba(6,182,212,.4);
-      color: #06b6d4; font-family: monospace; font-size: 11px; font-weight: 700;
-      padding: 3px 8px; border-radius: 4px;
-    }
-    .metrics-overlay {
-      position: absolute; bottom: 0; left: 0; right: 0;
-      background: linear-gradient(transparent, rgba(0,0,0,.7));
-      padding: 1rem .8rem .6rem;
-      display: flex; gap: .6rem; flex-wrap: wrap;
-    }
-    .metric-chip {
-      font-family: monospace; font-size: 10px; color: rgba(255,255,255,.8);
-      background: rgba(255,255,255,.08); padding: 2px 7px; border-radius: 4px;
-    }
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .cat-grid{grid-template-columns:1fr}
+  .proj-card{grid-template-columns:1fr}
+  .proj-visual{min-height:220px}
+}
+@media(max-width:640px){
+  .hero h1{font-size:2rem}
+  .projects-header{padding:2rem 1rem 1.5rem}
+  .projects-list{padding:0 1rem 3rem}
+}
 
-    /* NN visualization */
-    .nn-scene { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
-    #nn-canvas { border-radius: 8px; }
-
-    .project-info {
-      padding: 3rem 3rem;
-      display: flex; flex-direction: column; justify-content: center;
-    }
-    .project-tag {
-      display: inline-flex; align-items: center; gap: .4rem;
-      background: linear-gradient(135deg,rgba(79,70,229,.1),rgba(6,182,212,.1));
-      border: 1px solid rgba(79,70,229,.2);
-      color: var(--accent); font-size: .75rem; font-weight: 700;
-      letter-spacing: .06em; text-transform: uppercase;
-      padding: .3rem .8rem; border-radius: 99px;
-      margin-bottom: 1.2rem; width: fit-content;
-    }
-    .project-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.9rem; font-weight: 700; margin-bottom: 1rem;
-      line-height: 1.2;
-    }
-    .project-desc { color: var(--muted); line-height: 1.75; font-size: .97rem; margin-bottom: 1.8rem; }
-    .tech-stack { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
-    .tech-pill {
-      background: var(--bg); border: 1px solid var(--border);
-      padding: .3rem .75rem; border-radius: 99px;
-      font-size: .78rem; font-weight: 600; color: var(--muted);
-      transition: border-color .2s, color .2s;
-    }
-    .tech-pill:hover { border-color: var(--accent); color: var(--accent); }
-    .project-links { display: flex; gap: .8rem; flex-wrap: wrap; }
-    .link-btn {
-      display: inline-flex; align-items: center; gap: .4rem;
-      padding: .6rem 1.4rem; border-radius: 99px;
-      font-weight: 600; font-size: .88rem; text-decoration: none;
-      transition: transform .2s, box-shadow .2s;
-    }
-    .link-btn-primary {
-      background: linear-gradient(135deg, var(--accent), #6366f1);
-      color: #fff; box-shadow: 0 6px 20px rgba(79,70,229,.3);
-    }
-    .link-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(79,70,229,.4); }
-    .link-btn-ghost {
-      background: transparent; color: var(--accent);
-      border: 2px solid rgba(79,70,229,.3);
-    }
-    .link-btn-ghost:hover { border-color: var(--accent); transform: translateY(-2px); }
-
-    /* highlight stats inside cards */
-    .project-stats {
-      display: flex; gap: 1.5rem; margin-bottom: 1.5rem;
-    }
-    .p-stat { text-align: left; }
-    .p-stat-num {
-      font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 700;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .p-stat-label { font-size: .72rem; color: var(--muted); font-weight: 500; margin-top: .1rem; }
-
-    /* ── ABOUT ── */
-    .about-section {
-      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
-      color: #fff;
-    }
-    .about-inner {
-      max-width: 1200px; margin: 0 auto;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
-    }
-    .about-section .section-label { color: var(--accent2); }
-    .about-section .section-title { color: #fff; }
-    .about-section .section-sub { color: rgba(255,255,255,.65); }
-    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
-    .skill-card {
-      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
-      border-radius: 14px; padding: 1.2rem;
-      transition: background .2s, border-color .2s;
-    }
-    .skill-card:hover { background: rgba(79,70,229,.15); border-color: rgba(79,70,229,.4); }
-    .skill-icon { font-size: 1.5rem; margin-bottom: .5rem; }
-    .skill-name { font-weight: 600; font-size: .9rem; color: #fff; margin-bottom: .2rem; }
-    .skill-desc { font-size: .78rem; color: rgba(255,255,255,.5); }
-
-    .about-visual { position: relative; }
-    #about-canvas { border-radius: var(--radius); }
-
-    /* ── FOOTER ── */
-    footer {
-      background: #0f172a; color: rgba(255,255,255,.5);
-      padding: 3rem 2rem; text-align: center;
-    }
-    .footer-logo {
-      font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.4rem;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      margin-bottom: .8rem;
-    }
-    .footer-links { display: flex; justify-content: center; gap: 2rem; margin: 1rem 0; flex-wrap: wrap; }
-    .footer-links a { color: rgba(255,255,255,.4); text-decoration: none; font-size: .88rem; transition: color .2s; }
-    .footer-links a:hover { color: var(--accent2); }
-    .footer-copy { font-size: .8rem; margin-top: 1rem; }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 800px) {
-      .project-card, .project-card.reverse { grid-template-columns: 1fr; direction: ltr; }
-      .about-inner { grid-template-columns: 1fr; }
-      .project-visual { min-height: 280px; }
-      .yolo-frame { width: 260px; height: 200px; }
-      .nav-links { display: none; }
-      .project-info { padding: 2rem; }
-    }
-
-    /* reveal animation */
-    .reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-  </style>
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+</style>
 </head>
 <body>
 
 <!-- NAV -->
 <nav>
-  <div class="nav-logo">AutoRobo by MJ</div>
-  <ul class="nav-links">
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="https://github.com/Mahdiyehjlz" target="_blank">GitHub</a></li>
-  </ul>
-  <a href="https://github.com/Mahdiyehjlz" target="_blank" class="nav-cta">View All Work →</a>
+  <div class="nav-logo" onclick="showHero()">AutoRobo by MJ</div>
+  <div class="nav-right">
+    <button class="nav-back" id="nav-back" onclick="showHero()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg>
+      All Categories
+    </button>
+    <a class="nav-gh" href="https://github.com/Mahdiyehjlz" target="_blank">GitHub →</a>
+  </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-  <canvas id="hero-canvas"></canvas>
-  <div class="hero-content">
-    <div class="hero-badge"><span></span> Automation &amp; Robotics Engineer</div>
-    <h1>Building Intelligent<br/><em>Machines That See</em></h1>
-    <p>Bridging the gap between perception and action — through neural networks, computer vision, and autonomous systems designed to solve real-world problems.</p>
-    <div class="hero-btns">
-      <a href="#projects" class="btn-primary">Explore Projects</a>
-      <a href="https://github.com/Mahdiyehjlz" target="_blank" class="btn-ghost">GitHub Profile</a>
+<!-- ═══════════════ HERO VIEW ═══════════════ -->
+<div id="hero-view" class="view active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-badge"><span class="pulse"></span>Automation &amp; Robotics Engineer</div>
+      <h1>Mahdiyeh Jalilzadeh<br/><em>Project Portfolio</em></h1>
+      <p class="hero-sub">Eleven engineering projects spanning perception, motion control, machine learning, and embedded hardware — from simulation to physical deployment.</p>
+      <p class="hero-meta">
+        <a href="mailto:jjmahdieh@gmail.com">jjmahdieh@gmail.com</a> &nbsp;·&nbsp;
+        <a href="https://linkedin.com/in/mahdiyeh-mahlagha-j-0187b01b5" target="_blank">LinkedIn</a> &nbsp;·&nbsp;
+        <a href="https://github.com/Mahdiyehjlz" target="_blank">GitHub @Mahdiyehjlz</a>
+      </p>
+      <button class="scroll-cta" onclick="document.querySelector('.categories-section').scrollIntoView({behavior:'smooth'})">
+        <span>Explore Categories</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <div class="categories-section">
+    <div class="section-eyebrow reveal">
+      <span class="section-label">Four Competency Areas</span>
+      <h2 class="section-title">Select a Category</h2>
+      <p class="section-sub">Click any category to explore the projects inside it.</p>
+    </div>
+
+    <div class="cat-grid reveal">
+
+      <!-- CAT 1 -->
+      <div class="cat-card" data-cat="1" onclick="openCategory(1)">
+        <div class="cat-visual">
+          <canvas id="cv1-canvas" width="420" height="220"></canvas>
+          <span class="vis-label">Computer Vision · Real-time Detection</span>
+        </div>
+        <div class="cat-info">
+          <div class="cat-num">Category 01</div>
+          <div class="cat-name">Perception &amp; Computer Vision</div>
+          <div class="cat-count">1 Project</div>
+          <button class="cat-cta">Explore projects <span>→</span></button>
+        </div>
+      </div>
+
+      <!-- CAT 2 -->
+      <div class="cat-card" data-cat="2" onclick="openCategory(2)">
+        <div class="cat-visual">
+          <canvas id="cv2-canvas" width="420" height="220"></canvas>
+          <span class="vis-label">Motion Planning · Control Systems</span>
+        </div>
+        <div class="cat-info">
+          <div class="cat-num">Category 02</div>
+          <div class="cat-name">Motion Planning &amp; Control</div>
+          <div class="cat-count">4 Projects</div>
+          <button class="cat-cta">Explore projects <span>→</span></button>
+        </div>
+      </div>
+
+      <!-- CAT 3 -->
+      <div class="cat-card" data-cat="3" onclick="openCategory(3)">
+        <div class="cat-visual">
+          <canvas id="cv3-canvas" width="420" height="220"></canvas>
+          <span class="vis-label">Neural Networks · System Identification</span>
+        </div>
+        <div class="cat-info">
+          <div class="cat-num">Category 03</div>
+          <div class="cat-name">System ID &amp; Machine Learning</div>
+          <div class="cat-count">3 Projects</div>
+          <button class="cat-cta">Explore projects <span>→</span></button>
+        </div>
+      </div>
+
+      <!-- CAT 4 -->
+      <div class="cat-card" data-cat="4" onclick="openCategory(4)">
+        <div class="cat-visual">
+          <canvas id="cv4-canvas" width="420" height="220"></canvas>
+          <span class="vis-label">Embedded Systems · Hardware Integration</span>
+        </div>
+        <div class="cat-info">
+          <div class="cat-num">Category 04</div>
+          <div class="cat-name">Embedded Hardware Integration</div>
+          <div class="cat-count">3 Projects</div>
+          <button class="cat-cta">Explore projects <span>→</span></button>
+        </div>
+      </div>
+
     </div>
   </div>
-  <div class="scroll-indicator">
-    <span>Scroll</span>
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-  </div>
-</section>
 
-<!-- STATS -->
-<div class="stats-bar">
-  <div class="stat"><div class="stat-num" data-target="98">0</div><div class="stat-label">Detection Accuracy %</div></div>
-  <div class="stat"><div class="stat-num" data-target="60">0</div><div class="stat-label">Real-time FPS</div></div>
-  <div class="stat"><div class="stat-num" data-target="5">0</div><div class="stat-label">Active Repositories</div></div>
-  <div class="stat"><div class="stat-num" data-target="3">0</div><div class="stat-label">Years of Research</div></div>
+  <footer>
+    <div class="footer-logo">AutoRobo by MJ</div>
+    <p style="font-size:.85rem">Mahdiyeh Jalilzadeh · Automation &amp; Robotics Engineer</p>
+    <div class="footer-links">
+      <a href="mailto:jjmahdieh@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/mahdiyeh-mahlagha-j-0187b01b5" target="_blank">LinkedIn</a>
+      <a href="https://github.com/Mahdiyehjlz" target="_blank">GitHub</a>
+    </div>
+    <p class="footer-copy">© 2025 AutoRobo by MJ. All rights reserved.</p>
+  </footer>
 </div>
 
-<!-- PROJECTS -->
-<section id="projects" style="background: var(--bg); max-width: 1300px; margin: 0 auto;">
-  <div class="section-header reveal">
-    <span class="section-label">Featured Work</span>
-    <h2 class="section-title">Projects in AI &amp; Vision</h2>
-    <p class="section-sub">Hands-on research projects bringing together deep learning and real-world deployment on edge and cloud environments.</p>
-  </div>
-
-  <div class="projects-grid">
-
-    <!-- PROJECT 1: YOLO -->
-    <div class="project-card reveal">
-      <div class="project-visual">
-        <div class="yolo-scene">
-          <div class="yolo-frame">
-            <div class="yolo-bg">
-              <div class="scan-line"></div>
-              <div class="bbox bbox-1" data-label="Person 98%"></div>
-              <div class="bbox bbox-2" data-label="Robot 94%"></div>
-              <div class="bbox bbox-3" data-label="Tool 87%"></div>
-            </div>
-            <div class="corner corner-tl"></div>
-            <div class="corner corner-tr"></div>
-            <div class="corner corner-bl"></div>
-            <div class="corner corner-br"></div>
-            <div class="fps-badge">60 FPS</div>
-            <div class="metrics-overlay">
-              <span class="metric-chip">mAP@0.5: 0.94</span>
-              <span class="metric-chip">Precision: 96%</span>
-              <span class="metric-chip">Recall: 93%</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="project-info">
-        <div class="project-tag">⚡ Computer Vision</div>
-        <h3 class="project-title">YOLO-Based Real-Time Object Detection</h3>
-        <div class="project-stats">
-          <div class="p-stat"><div class="p-stat-num">98%</div><div class="p-stat-label">mAP Accuracy</div></div>
-          <div class="p-stat"><div class="p-stat-num">60fps</div><div class="p-stat-label">Real-time Speed</div></div>
-          <div class="p-stat"><div class="p-stat-num">Edge</div><div class="p-stat-label">Deployment</div></div>
-        </div>
-        <p class="project-desc">
-          A high-performance object detection pipeline built on the YOLO architecture. Trained and fine-tuned on custom industrial datasets, it identifies objects, humans, and robotic components in real time — ready for edge deployment on embedded hardware.
-        </p>
-        <div class="tech-stack">
-          <span class="tech-pill">YOLOv8</span>
-          <span class="tech-pill">PyTorch</span>
-          <span class="tech-pill">OpenCV</span>
-          <span class="tech-pill">CUDA</span>
-          <span class="tech-pill">Python</span>
-          <span class="tech-pill">ONNX</span>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/Mahdiyehjlz" target="_blank" class="link-btn link-btn-primary">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            View on GitHub
-          </a>
-          <a href="#about" class="link-btn link-btn-ghost">Learn More</a>
-        </div>
-      </div>
+<!-- ═══════════════ PROJECTS VIEW ═══════════════ -->
+<div id="projects-view" class="view">
+  <div class="projects-header" id="projects-header"></div>
+  <div class="projects-list" id="projects-list"></div>
+  <footer style="margin-top:2rem">
+    <div class="footer-logo">AutoRobo by MJ</div>
+    <div class="footer-links">
+      <a href="mailto:jjmahdieh@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/mahdiyeh-mahlagha-j-0187b01b5" target="_blank">LinkedIn</a>
+      <a href="https://github.com/Mahdiyehjlz" target="_blank">GitHub</a>
     </div>
-
-    <!-- PROJECT 2: NEURAL NETWORK -->
-    <div class="project-card reverse reveal">
-      <div class="project-visual">
-        <div class="nn-scene">
-          <canvas id="nn-canvas" width="360" height="300"></canvas>
-        </div>
-      </div>
-      <div class="project-info">
-        <div class="project-tag">🧠 Neural Network</div>
-        <h3 class="project-title">Deep Neural Network from Scratch</h3>
-        <div class="project-stats">
-          <div class="p-stat"><div class="p-stat-num">95%</div><div class="p-stat-label">Test Accuracy</div></div>
-          <div class="p-stat"><div class="p-stat-num">8L</div><div class="p-stat-label">Deep Layers</div></div>
-          <div class="p-stat"><div class="p-stat-num">GPU</div><div class="p-stat-label">Accelerated</div></div>
-        </div>
-        <p class="project-desc">
-          A fully custom neural network built from first principles — covering forward propagation, backpropagation, and optimization from scratch. Designed to make the mathematics of deep learning transparent and controllable for applied robotics tasks.
-        </p>
-        <div class="tech-stack">
-          <span class="tech-pill">Python</span>
-          <span class="tech-pill">NumPy</span>
-          <span class="tech-pill">PyTorch</span>
-          <span class="tech-pill">Matplotlib</span>
-          <span class="tech-pill">Jupyter</span>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/Mahdiyehjlz" target="_blank" class="link-btn link-btn-primary">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            View on GitHub
-          </a>
-          <a href="#about" class="link-btn link-btn-ghost">Learn More</a>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about" class="about-section">
-  <div class="about-inner">
-    <div class="reveal">
-      <span class="section-label">About</span>
-      <h2 class="section-title">Engineering Intelligence for the Physical World</h2>
-      <p class="section-sub">
-        I'm an Automation &amp; Robotics Engineer passionate about making machines perceive, reason, and act. My work spans deep learning research to real-world deployment on robotic platforms.
-      </p>
-      <div class="skills-grid">
-        <div class="skill-card"><div class="skill-icon">👁️</div><div class="skill-name">Computer Vision</div><div class="skill-desc">Detection, segmentation &amp; tracking</div></div>
-        <div class="skill-card"><div class="skill-icon">🧠</div><div class="skill-name">Deep Learning</div><div class="skill-desc">CNNs, RNNs, transformers</div></div>
-        <div class="skill-card"><div class="skill-icon">🤖</div><div class="skill-name">Robotics</div><div class="skill-desc">ROS, path planning, control</div></div>
-        <div class="skill-card"><div class="skill-icon">⚙️</div><div class="skill-name">Automation</div><div class="skill-desc">PLCs, SCADA, edge AI</div></div>
-      </div>
-    </div>
-    <div class="about-visual reveal">
-      <canvas id="about-canvas" width="440" height="380"></canvas>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-logo">AutoRobo by MJ</div>
-  <p style="font-size:.9rem;margin:.4rem 0;">Automation &amp; Robotics Engineer</p>
-  <div class="footer-links">
-    <a href="#projects">Projects</a>
-    <a href="#about">About</a>
-    <a href="https://github.com/Mahdiyehjlz" target="_blank">GitHub</a>
-  </div>
-  <p class="footer-copy">© 2025 AutoRobo by MJ. All rights reserved.</p>
-</footer>
+    <p class="footer-copy">© 2025 AutoRobo by MJ. All rights reserved.</p>
+  </footer>
+</div>
 
 <script>
-/* ── HERO CANVAS — particle neural network ── */
-(function() {
-  const canvas = document.getElementById('hero-canvas');
-  const ctx = canvas.getContext('2d');
-  let W, H, nodes = [], animId;
-
-  function resize() {
-    W = canvas.width = canvas.offsetWidth;
-    H = canvas.height = canvas.offsetHeight;
-    initNodes();
-  }
-
-  function initNodes() {
-    nodes = [];
-    const count = Math.floor((W * H) / 14000);
-    for (let i = 0; i < count; i++) {
-      nodes.push({
-        x: Math.random() * W, y: Math.random() * H,
-        vx: (Math.random() - .5) * .45, vy: (Math.random() - .5) * .45,
-        r: Math.random() * 3 + 1.5
-      });
-    }
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    const MAX_DIST = 160;
-
-    for (let i = 0; i < nodes.length; i++) {
-      const n = nodes[i];
-      n.x += n.vx; n.y += n.vy;
-      if (n.x < 0 || n.x > W) n.vx *= -1;
-      if (n.y < 0 || n.y > H) n.vy *= -1;
-
-      for (let j = i + 1; j < nodes.length; j++) {
-        const m = nodes[j];
-        const dx = n.x - m.x, dy = n.y - m.y;
-        const dist = Math.sqrt(dx*dx + dy*dy);
-        if (dist < MAX_DIST) {
-          const alpha = (1 - dist / MAX_DIST) * .25;
-          ctx.beginPath();
-          ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y);
-          ctx.strokeStyle = `rgba(79,70,229,${alpha})`;
-          ctx.lineWidth = .8;
-          ctx.stroke();
-        }
+/* ════════════════ DATA ════════════════ */
+const CATEGORIES = [
+  {
+    id:1, color:'var(--c1)', gradient:'var(--c1g)', light:'var(--c1l)',
+    label:'Perception & Computer Vision',
+    desc:'Real-world computer vision pipelines built for robotic perception — from raw image data to deployment-ready detection modules on physical hardware.',
+    projects:[
+      {
+        title:'YOLO-Based Dirt and Object Detection',
+        tags:['Computer Vision','Deep Learning','Object Detection','Embedded Deployment'],
+        tools:['Python','PyTorch','Ultralytics YOLO','OpenCV','ROS','Linux'],
+        desc:'A computer vision pipeline to detect dirt and foreign objects on autonomous mobile robots in industrial environments. Trained on real-world labeled data, fine-tuned with augmentation, and validated on physical hardware.',
+        outcome:'Delivered a validated perception module that reliably distinguishes dirt from relevant objects under real operating conditions, forming part of the robot\'s autonomous decision-making pipeline.',
+        visual:'yolo'
       }
-
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(79,70,229,0.55)';
-      ctx.fill();
-    }
-
-    animId = requestAnimationFrame(draw);
-  }
-
-  window.addEventListener('resize', () => { cancelAnimationFrame(animId); resize(); draw(); });
-  resize(); draw();
-})();
-
-/* ── NN CANVAS — animated network diagram ── */
-(function() {
-  const canvas = document.getElementById('nn-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const W = canvas.width, H = canvas.height;
-  const layers = [3, 5, 6, 5, 2];
-  let t = 0;
-
-  const COLORS = {
-    node: ['#6366f1','#4f46e5','#06b6d4','#06b6d4','#f59e0b'],
-    line: 'rgba(99,102,241,0.18)'
-  };
-
-  function getNodes() {
-    const lx = layers.map((_, i) => 60 + (i / (layers.length - 1)) * (W - 120));
-    return layers.map((count, li) =>
-      Array.from({length: count}, (_, ni) => ({
-        x: lx[li],
-        y: (H / 2) + (ni - (count - 1) / 2) * (H / (count + 2)),
-        layer: li
-      }))
-    );
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    const allNodes = getNodes();
-
-    for (let li = 0; li < allNodes.length - 1; li++) {
-      for (const a of allNodes[li]) {
-        for (const b of allNodes[li + 1]) {
-          const pulse = Math.sin(t * 2 - li * 0.8) * 0.5 + 0.5;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-          ctx.strokeStyle = `rgba(99,102,241,${0.12 + pulse * 0.22})`;
-          ctx.lineWidth = .9;
-          ctx.stroke();
-        }
+    ]
+  },
+  {
+    id:2, color:'var(--c2)', gradient:'var(--c2g)', light:'var(--c2l)',
+    label:'Motion Planning & Control',
+    desc:'From optimal controller design to multi-robot coordination — rigorous motion planning applied across simulation environments and embedded platforms.',
+    projects:[
+      {
+        title:'Optimal Control of a 2-DOF Robotic Manipulator',
+        tags:['Optimal Control','LQR','MPC','Robot Dynamics'],
+        tools:['Python','NumPy','LQR','MPC'],
+        desc:'Benchmarked classical and optimal control strategies (LQR, trajectory tracking, MPC) on a nonlinear 2-DOF manipulator. Derived full Lagrangian dynamics and simulated closed-loop performance for each controller under identical reference trajectories.',
+        outcome:'Established quantified trade-offs between control accuracy and computational load, providing a decision framework for controller selection in manipulator projects.',
+        visual:'robot2dof'
+      },
+      {
+        title:'UR5 Robotic Arm Simulation and Control',
+        tags:['3D Physical Simulation','PID Control','Industrial Manipulator'],
+        tools:['20-sim','Bond Graph','PID Control'],
+        desc:'Modeled and controlled a UR5 industrial manipulator using Bond Graph representation in 20-sim. Simulated actuator dynamics, trajectory profiles, and workspace behavior. Designed and tuned a PID controller for pick-and-place motion.',
+        outcome:'Produced a validated simulation model and tuned controller ready to inform physical commissioning of a UR5 manipulator.',
+        visual:'ur5'
+      },
+      {
+        title:'Robotic Arm Motion Planning with ROS, RViz & MoveIt',
+        tags:['Motion Planning','ROS','Trajectory Execution'],
+        tools:['ROS','ROS2','RViz','MoveIt','Python'],
+        desc:'Implemented a motion planning pipeline capable of generating and executing collision-free trajectories. Used MoveIt for joint and Cartesian trajectory planning, visualized in RViz, and validated on both simulated and physical arms.',
+        outcome:'Delivered a reusable, ROS-based motion planning workflow applicable to future manipulator integration projects.',
+        visual:'ros'
+      },
+      {
+        title:'Centralized vs Distributed MPC for Cooperative Multi-Robot Systems',
+        tags:['Distributed Control','Multi-Robot','MPC','Embedded Deployment'],
+        tools:['Python','MPC Solvers','ROS','BeagleBone Black','Embedded Linux'],
+        desc:'Compared centralized and distributed MPC architectures for cooperative multi-robot coordination. Deployed the distributed MPC controller on a BeagleBone Black to validate real-time solver performance on resource-constrained hardware.',
+        outcome:'Confirmed distributed MPC keeps solver runtime within the control loop deadline on embedded hardware, supporting feasibility for onboard deployment on physical multi-robot platforms.',
+        visual:'mpc'
       }
-    }
-
-    allNodes.forEach((layer, li) => {
-      layer.forEach(n => {
-        const pulse = Math.sin(t * 2.5 + li * 0.7 + n.y * 0.02) * 0.5 + 0.5;
-        const r = 8 + pulse * 3;
-        const grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, r * 1.6);
-        grad.addColorStop(0, COLORS.node[li] + 'ff');
-        grad.addColorStop(1, COLORS.node[li] + '00');
-        ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
-        ctx.fillStyle = grad; ctx.fill();
-        ctx.beginPath(); ctx.arc(n.x, n.y, r * .55, 0, Math.PI * 2);
-        ctx.fillStyle = COLORS.node[li]; ctx.fill();
-      });
-    });
-
-    t += 0.018;
-    requestAnimationFrame(draw);
-  }
-  draw();
-})();
-
-/* ── ABOUT CANVAS — rotating 3D-ish helix/dna ── */
-(function() {
-  const canvas = document.getElementById('about-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const W = canvas.width, H = canvas.height;
-  let t = 0;
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    const cx = W / 2, cy = H / 2;
-    const count = 28, rx = 90, ry = 24, spacing = 11;
-
-    for (let i = 0; i < count; i++) {
-      const angle1 = t + (i / count) * Math.PI * 4;
-      const angle2 = t + (i / count) * Math.PI * 4 + Math.PI;
-      const y = cy - (count * spacing / 2) + i * spacing;
-      const x1 = cx + Math.cos(angle1) * rx;
-      const x2 = cx + Math.cos(angle2) * rx;
-      const z1 = Math.sin(angle1);
-      const z2 = Math.sin(angle2);
-
-      const r1 = 7 + z1 * 3;
-      const r2 = 7 + z2 * 3;
-      const a1 = 0.6 + z1 * 0.4;
-      const a2 = 0.6 + z2 * 0.4;
-
-      // connecting rungs
-      if (i % 3 === 0) {
-        ctx.beginPath();
-        ctx.moveTo(x1, y); ctx.lineTo(x2, y);
-        ctx.strokeStyle = 'rgba(6,182,212,0.3)';
-        ctx.lineWidth = 1.5; ctx.stroke();
+    ]
+  },
+  {
+    id:3, color:'var(--c3)', gradient:'var(--c3g)', light:'var(--c3l)',
+    label:'System ID & Machine Learning',
+    desc:'From classical statistical modeling to custom neural network architectures — machine learning applied directly to identification and control problems in robotics.',
+    projects:[
+      {
+        title:'Machine Learning: Estimation, Regression & Classification',
+        tags:['Applied ML','Statistical Modeling','Model Benchmarking'],
+        tools:['Python','Scikit-learn','Pandas','NumPy','MATLAB'],
+        desc:'Built complete ML pipelines covering the three fundamental supervised learning problem types. Applied cross-validation, feature engineering, and quantitative benchmarking across multiple datasets and techniques.',
+        outcome:'Established a tested, reliable foundation in applied machine learning methodology, directly transferable to sensor data and system identification in robotics.',
+        visual:'mlpipe'
+      },
+      {
+        title:'Neural Network for Torque Identification of a 2-DOF Robot',
+        tags:['System Identification','Neural Networks','Sensor Regression','B.Sc. Thesis — Top 5%'],
+        tools:['Python','MATLAB','Custom NN Architecture'],
+        desc:'Developed a neural network approach to identify actuator torque from sensor data, replacing the traditional analytical model. Designed custom architecture, systematic hyperparameter tuning, and validated the full pipeline from raw data to deployment-ready model.',
+        outcome:'Achieved Top 5% thesis ranking. Demonstrated that a trained neural network can reliably replace analytical torque estimation for this manipulator class.',
+        visual:'nn'
+      },
+      {
+        title:'TensorFlow-Based Identification of an Omnidirectional Robot and 2-DOF Robot',
+        tags:['System Identification','TensorFlow','Closed-loop Validation'],
+        tools:['Python','TensorFlow','PID Control'],
+        desc:'Built data-driven models of two structurally different robot platforms (omnidirectional and 2-DOF manipulator). Closed the loop with PID controllers on each identified model and validated real-time control response.',
+        outcome:'Confirmed both identified models support stable closed-loop control, validating the approach across two structurally different robot types.',
+        visual:'tf'
       }
-
-      // strand 1
-      ctx.beginPath();
-      ctx.arc(x1, y, r1, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(79,70,229,${a1})`;
-      ctx.fill();
-
-      // strand 2
-      ctx.beginPath();
-      ctx.arc(x2, y, r2, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(6,182,212,${a2})`;
-      ctx.fill();
-    }
-
-    // label
-    ctx.font = '600 12px Inter';
-    ctx.fillStyle = 'rgba(255,255,255,0.35)';
-    ctx.textAlign = 'center';
-    ctx.fillText('Deep Learning Architecture', cx, H - 14);
-
-    t += 0.022;
-    requestAnimationFrame(draw);
+    ]
+  },
+  {
+    id:4, color:'var(--c4)', gradient:'var(--c4g)', light:'var(--c4l)',
+    label:'Embedded Hardware Integration',
+    desc:'From PLC logic to ATmega microcontrollers — hands-on embedded development spanning industrial automation standards and custom hardware prototyping.',
+    projects:[
+      {
+        title:'Industrial Automation and Control Systems (Siemens S7)',
+        tags:['PLC Programming','Industrial Automation','IEC 61131'],
+        tools:['Siemens S7','FBD','LAD','Structured Text'],
+        desc:'Built industrial automation sequences (start/stop logic, interlocks, timers, counters) implemented across all three IEC 61131-3 languages: Function Block Diagram, Ladder Logic, and Structured Text. Validated in a laboratory environment.',
+        outcome:'Gained hands-on, standards-compliant PLC programming experience directly applicable to industrial control engineering roles.',
+        visual:'plc'
+      },
+      {
+        title:'RFID Access Control System',
+        tags:['Embedded Systems','IoT','Security & Access Control'],
+        tools:['ATmega8','CodeVisionAVR','Proteus ISIS','AVR Programmer'],
+        desc:'Designed a standalone embedded access control system using RFID card identification. Designed circuit schematics in Proteus, wrote C firmware for card read/write and access logic, simulated behavior, then flashed and tested on physical ATmega8 hardware.',
+        outcome:'Delivered a fully functional, hardware-validated access control system demonstrating complete embedded development from schematic to deployed device.',
+        visual:'rfid'
+      },
+      {
+        title:'Ultrasonic Proximity Detection Robot (Arduino)',
+        tags:['Embedded Sensing','Real-time Systems','Mobile Robotics'],
+        tools:['Arduino','Ultrasonic Sensor','C/C++'],
+        desc:'Built a proximity sensing prototype for a mobile robot using ultrasonic ranging. Implemented real-time distance acquisition and threshold-based control logic. Tested detection range and response accuracy on hardware.',
+        outcome:'Delivered a working, hardware-tested proximity detection module suitable for integration into a broader mobile robot safety or navigation system.',
+        visual:'ultrasonic'
+      }
+    ]
   }
-  draw();
-})();
+];
 
-/* ── STATS COUNTER ── */
-function animateCounter(el) {
-  const target = parseInt(el.dataset.target);
-  let current = 0;
-  const step = target / 60;
-  const timer = setInterval(() => {
-    current = Math.min(current + step, target);
-    el.textContent = Math.floor(current);
-    if (current >= target) clearInterval(timer);
-  }, 20);
+/* ════════════════ ROUTING ════════════════ */
+function showHero(){
+  document.getElementById('hero-view').classList.add('active');
+  document.getElementById('projects-view').classList.remove('active');
+  document.getElementById('nav-back').classList.remove('visible');
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
-/* ── SCROLL REVEAL ── */
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add('visible');
-      const counters = e.target.querySelectorAll('[data-target]');
-      counters.forEach(animateCounter);
+function openCategory(id){
+  const cat = CATEGORIES.find(c=>c.id===id);
+  renderProjects(cat);
+  document.getElementById('hero-view').classList.remove('active');
+  document.getElementById('projects-view').classList.add('active');
+  document.getElementById('nav-back').classList.add('visible');
+  window.scrollTo({top:0,behavior:'instant'});
+  setTimeout(()=>launchProjectVisuals(cat),120);
+}
+
+/* ════════════════ RENDER PROJECTS ════════════════ */
+function renderProjects(cat){
+  const header = document.getElementById('projects-header');
+  const list   = document.getElementById('projects-list');
+
+  header.innerHTML=`
+    <div>
+      <div class="cat-hero-badge" style="background:${cat.light};color:${cat.color}">Category 0${cat.id}</div>
+      <h2>${cat.label}</h2>
+      <p>${cat.desc}</p>
+    </div>
+    <div style="font-family:'Space Grotesk',sans-serif;font-size:3rem;font-weight:700;opacity:.08">${cat.projects.length}</div>
+  `;
+
+  list.innerHTML = cat.projects.map((p,i)=>`
+    <div class="proj-card" style="animation-delay:${i*.12}s">
+      <div class="proj-visual" id="pv-${cat.id}-${i}"></div>
+      <div class="proj-body">
+        <div>
+          <div class="proj-tag" style="background:${cat.light};color:${cat.color}">
+            ${p.tags[0]}
+          </div>
+          <div class="proj-title">${p.title}</div>
+          <div class="proj-desc">${p.desc}</div>
+          <div class="proj-pills">${p.tools.map(t=>`<span class="pill">${t}</span>`).join('')}</div>
+          <div class="proj-outcome" style="border-color:${cat.color}">
+            <strong>Outcome</strong>${p.outcome}
+          </div>
+        </div>
+        <div class="proj-footer">
+          <div style="display:flex;flex-wrap:wrap;gap:.4rem">
+            ${p.tags.slice(1).map(t=>`<span class="pill" style="font-size:.68rem">${t}</span>`).join('')}
+          </div>
+          <a class="proj-gh" href="https://github.com/Mahdiyehjlz" target="_blank"
+             style="background:${cat.gradient}">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ════════════════ CANVAS ANIMATIONS ════════════════ */
+const loops = [];
+function killLoops(){ loops.forEach(id=>cancelAnimationFrame(id)); loops.length=0; }
+
+/* ── HERO CANVAS ── */
+(function(){
+  const cv=document.getElementById('hero-canvas');
+  const ctx=cv.getContext('2d');
+  let W,H,nodes=[],animId;
+  function resize(){
+    W=cv.width=cv.offsetWidth; H=cv.height=cv.offsetHeight;
+    nodes=[];
+    const n=Math.floor(W*H/12000);
+    for(let i=0;i<n;i++) nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,r:Math.random()*2.5+1.5});
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<nodes.length;i++){
+      const a=nodes[i]; a.x+=a.vx; a.y+=a.vy;
+      if(a.x<0||a.x>W)a.vx*=-1; if(a.y<0||a.y>H)a.vy*=-1;
+      for(let j=i+1;j<nodes.length;j++){
+        const b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<160){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=`rgba(79,70,229,${(1-d/160)*.2})`;ctx.lineWidth=.7;ctx.stroke()}
+      }
+      ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,Math.PI*2);ctx.fillStyle='rgba(79,70,229,.45)';ctx.fill();
+    }
+    animId=requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',()=>{cancelAnimationFrame(animId);resize();draw()});
+  resize();draw();
+})();
+
+/* ── CATEGORY CARD VISUALS ── */
+function initCatVisuals(){
+  /* CV1 — scanning bounding boxes */
+  (function(){
+    const cv=document.getElementById('cv1-canvas'); if(!cv)return;
+    const ctx=cv.getContext('2d'); const W=cv.width,H=cv.height; let t=0,id;
+    const boxes=[
+      {x:.12,y:.15,w:.28,h:.55,label:'Object',conf:98,col:'#06b6d4'},
+      {x:.48,y:.25,w:.38,h:.45,label:'Dirt',conf:91,col:'#f59e0b'},
+      {x:.2,y:.6,w:.22,h:.3,label:'Surface',conf:85,col:'#a78bfa'}
+    ];
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      ctx.fillStyle='#0c1445';ctx.fillRect(0,0,W,H);
+      /* grid */
+      ctx.strokeStyle='rgba(6,182,212,.07)';ctx.lineWidth=1;
+      for(let x=0;x<W;x+=28){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+      for(let y=0;y<H;y+=28){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+      /* scan line */
+      const sy=(Math.sin(t*.7)+1)/2*H;
+      const sg=ctx.createLinearGradient(0,sy-20,0,sy+20);
+      sg.addColorStop(0,'transparent');sg.addColorStop(.5,'rgba(6,182,212,.5)');sg.addColorStop(1,'transparent');
+      ctx.fillStyle=sg;ctx.fillRect(0,sy-20,W,40);
+      /* boxes */
+      boxes.forEach((b,i)=>{
+        const a=Math.min(1,(t*.5-i*.8));if(a<=0)return;
+        const bx=b.x*W,by=b.y*H,bw=b.w*W,bh=b.h*H;
+        ctx.strokeStyle=b.col+'cc';ctx.lineWidth=1.5;ctx.globalAlpha=a;
+        ctx.strokeRect(bx,by,bw,bh);
+        /* corners */
+        const cs=10;ctx.lineWidth=2.5;
+        [[bx,by,1,1],[bx+bw,by,-1,1],[bx,by+bh,1,-1],[bx+bw,by+bh,-1,-1]].forEach(([cx,cy,sx,sy])=>{
+          ctx.beginPath();ctx.moveTo(cx+sx*cs,cy);ctx.lineTo(cx,cy);ctx.lineTo(cx,cy+sy*cs);ctx.stroke();
+        });
+        ctx.fillStyle=b.col;ctx.fillRect(bx,by-18,bw*.65,16);
+        ctx.fillStyle='#fff';ctx.font='bold 10px monospace';ctx.globalAlpha=a;
+        ctx.fillText(`${b.label} ${b.conf}%`,bx+4,by-6);
+        ctx.globalAlpha=1;
+      });
+      t+=.018;id=requestAnimationFrame(draw);
+    }
+    draw(); loops.push(id);
+  })();
+
+  /* CV2 — robot arm trajectory */
+  (function(){
+    const cv=document.getElementById('cv2-canvas'); if(!cv)return;
+    const ctx=cv.getContext('2d'); const W=cv.width,H=cv.height; let t=0,id;
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      ctx.fillStyle='#0f0a2e';ctx.fillRect(0,0,W,H);
+      const cx=W/2,cy=H*.65;
+      const a1=Math.sin(t*.4)*0.8+Math.PI/4;
+      const a2=Math.sin(t*.55+1)*1.2-0.5;
+      const L1=80,L2=60;
+      const x1=cx+Math.cos(a1)*L1, y1=cy-Math.sin(a1)*L1;
+      const x2=x1+Math.cos(a1+a2)*L2, y2=y1-Math.sin(a1+a2)*L2;
+      /* trajectory trace */
+      ctx.beginPath();
+      for(let i=0;i<80;i++){
+        const tt=t-.018*i;
+        const ta1=Math.sin(tt*.4)*0.8+Math.PI/4;
+        const ta2=Math.sin(tt*.55+1)*1.2-0.5;
+        const tx1=cx+Math.cos(ta1)*L1; const ty1=cy-Math.sin(ta1)*L1;
+        const tx2=tx1+Math.cos(ta1+ta2)*L2; const ty2=ty1-Math.sin(ta1+ta2)*L2;
+        i===0?ctx.moveTo(tx2,ty2):ctx.lineTo(tx2,ty2);
+      }
+      ctx.strokeStyle='rgba(167,139,250,.3)';ctx.lineWidth=1.5;ctx.stroke();
+      /* base */
+      ctx.fillStyle='#7c3aed';ctx.beginPath();ctx.arc(cx,cy,10,0,Math.PI*2);ctx.fill();
+      /* links */
+      ctx.strokeStyle='rgba(167,139,250,.9)';ctx.lineWidth=4;ctx.lineCap='round';
+      ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x1,y1);ctx.stroke();
+      ctx.strokeStyle='rgba(6,182,212,.85)';ctx.lineWidth=3;
+      ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+      /* joints */
+      [cx,cy,x1,y1,x2,y2].reduce((acc,v,i)=>{if(i%2===0)acc.push([v]);else acc[acc.length-1].push(v);return acc;},[]).forEach(([px,py],i)=>{
+        ctx.beginPath();ctx.arc(px,py,i===0?10:6,0,Math.PI*2);
+        ctx.fillStyle=i===0?'#7c3aed':i===1?'#a78bfa':'#06b6d4';ctx.fill();
+      });
+      /* labels */
+      ctx.fillStyle='rgba(255,255,255,.35)';ctx.font='10px monospace';
+      ctx.fillText('Joint 1',x1+8,y1-4);ctx.fillText('End-effector',x2+8,y2-4);
+      t+=.018;id=requestAnimationFrame(draw);
+    }
+    draw(); loops.push(id);
+  })();
+
+  /* CV3 — neural network pulses */
+  (function(){
+    const cv=document.getElementById('cv3-canvas'); if(!cv)return;
+    const ctx=cv.getContext('2d'); const W=cv.width,H=cv.height; let t=0,id;
+    const layers=[3,5,5,4,2];
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      ctx.fillStyle='#080d2a';ctx.fillRect(0,0,W,H);
+      const lx=layers.map((_,i)=>55+(i/(layers.length-1))*(W-110));
+      const nodes=layers.map((n,li)=>Array.from({length:n},(_,ni)=>({
+        x:lx[li], y:H/2+(ni-(n-1)/2)*(H/(n+1.5))
+      })));
+      for(let li=0;li<nodes.length-1;li++)
+        for(const a of nodes[li]) for(const b of nodes[li+1]){
+          const p=Math.sin(t*2-li*.9)*.5+.5;
+          ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+          ctx.strokeStyle=`rgba(79,70,229,${.08+p*.2})`;ctx.lineWidth=.8;ctx.stroke();
+        }
+      nodes.forEach((layer,li)=>layer.forEach(n=>{
+        const p=Math.sin(t*2.5+li*.7+n.y*.04)*.5+.5;
+        const r=6+p*3.5;
+        const cols=['#818cf8','#6366f1','#4f46e5','#4f46e5','#06b6d4'];
+        ctx.beginPath();ctx.arc(n.x,n.y,r,0,Math.PI*2);
+        ctx.fillStyle=cols[li]+'aa';ctx.fill();
+        ctx.beginPath();ctx.arc(n.x,n.y,r*.55,0,Math.PI*2);
+        ctx.fillStyle=cols[li];ctx.fill();
+      }));
+      t+=.02;id=requestAnimationFrame(draw);
+    }
+    draw(); loops.push(id);
+  })();
+
+  /* CV4 — circuit board */
+  (function(){
+    const cv=document.getElementById('cv4-canvas'); if(!cv)return;
+    const ctx=cv.getContext('2d'); const W=cv.width,H=cv.height; let t=0,id;
+    const traces=[
+      {pts:[[40,60],[140,60],[140,110],[220,110]],col:'#d97706'},
+      {pts:[[40,100],[90,100],[90,160],[260,160]],col:'#fbbf24'},
+      {pts:[[40,140],[180,140],[180,80],[300,80]],col:'#d97706'},
+      {pts:[[300,120],[330,120],[330,180],[380,180]],col:'#fbbf24'},
+      {pts:[[200,200],[250,200],[250,160]],col:'#d97706'},
+      {pts:[[80,190],[130,190],[130,220],[320,220]],col:'#f59e0b'},
+    ];
+    function drawTrace(pts,col,progress){
+      let total=0;
+      for(let i=0;i<pts.length-1;i++){const dx=pts[i+1][0]-pts[i][0],dy=pts[i+1][1]-pts[i][1];total+=Math.sqrt(dx*dx+dy*dy)}
+      const target=progress*total; let walked=0;
+      ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+      for(let i=0;i<pts.length-1;i++){
+        const dx=pts[i+1][0]-pts[i][0],dy=pts[i+1][1]-pts[i][1],seg=Math.sqrt(dx*dx+dy*dy);
+        if(walked+seg<=target){ctx.lineTo(pts[i+1][0],pts[i+1][1]);walked+=seg;}
+        else{const r=(target-walked)/seg;ctx.lineTo(pts[i][0]+dx*r,pts[i][1]+dy*r);break}
+      }
+      ctx.strokeStyle=col+'cc';ctx.lineWidth=2;ctx.stroke();
+      /* glow dot */
+      const gProgress=progress;
+      let gw=0; for(let i=0;i<pts.length-1;i++){
+        const dx=pts[i+1][0]-pts[i][0],dy=pts[i+1][1]-pts[i][1],seg=Math.sqrt(dx*dx+dy*dy);
+        if(gw+seg>=gProgress*total){const r2=(gProgress*total-gw)/seg;const gx=pts[i][0]+dx*r2,gy=pts[i][1]+dy*r2;
+          const g=ctx.createRadialGradient(gx,gy,0,gx,gy,10);g.addColorStop(0,col+'ff');g.addColorStop(1,'transparent');
+          ctx.fillStyle=g;ctx.beginPath();ctx.arc(gx,gy,10,0,Math.PI*2);ctx.fill();break;
+        } gw+=seg;
+      }
+    }
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      ctx.fillStyle='#0c1a0c';ctx.fillRect(0,0,W,H);
+      /* PCB grid */
+      ctx.strokeStyle='rgba(16,185,129,.05)';ctx.lineWidth=.5;
+      for(let x=0;x<W;x+=20){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+      for(let y=0;y<H;y+=20){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+      /* chips */
+      [[150,90,50,40,'MCU'],[310,95,40,35,'CPU'],[200,170,30,28,'IC'],[90,170,35,30,'RAM']].forEach(([cx,cy,cw,ch,lbl])=>{
+        ctx.fillStyle='#1a2f1a';ctx.strokeStyle='rgba(16,185,129,.25)';ctx.lineWidth=1;
+        ctx.beginPath();ctx.roundRect(cx-cw/2,cy-ch/2,cw,ch,4);ctx.fill();ctx.stroke();
+        ctx.fillStyle='rgba(217,119,6,.6)';ctx.font='bold 9px monospace';ctx.textAlign='center';
+        ctx.fillText(lbl,cx,cy+3);
+      });
+      traces.forEach((tr,i)=>drawTrace(tr.pts,tr.col,(Math.sin(t*.6+i*.8)*.5+.5)));
+      t+=.02;id=requestAnimationFrame(draw);
+    }
+    draw(); loops.push(id);
+  })();
+}
+
+/* ── PROJECT CARD VISUALS ── */
+function launchProjectVisuals(cat){
+  cat.projects.forEach((p,i)=>{
+    const host=document.getElementById(`pv-${cat.id}-${i}`);
+    if(!host)return;
+    const cv=document.createElement('canvas');
+    cv.width=340;cv.height=320;cv.style.width='100%';cv.style.height='100%';
+    host.appendChild(cv);
+    const ctx=cv.getContext('2d');
+    const W=340,H=320;
+    let t=0,id;
+    function loop(fn){ id=requestAnimationFrame(()=>{fn();loop(fn)}); loops.push(id); }
+
+    if(p.visual==='yolo'){
+      const bxs=[{x:.1,y:.12,w:.3,h:.5,l:'Object',c:'#06b6d4'},{x:.45,y:.22,w:.4,h:.42,l:'Dirt',c:'#f59e0b'},{x:.18,y:.6,w:.25,h:.3,l:'Surface',c:'#a78bfa'}];
+      loop(()=>{
+        ctx.clearRect(0,0,W,H);ctx.fillStyle='#0a1128';ctx.fillRect(0,0,W,H);
+        ctx.strokeStyle='rgba(6,182,212,.06)';ctx.lineWidth=1;
+        for(let x=0;x<W;x+=24){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+        for(let y=0;y<H;y+=24){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+        const sy=((Math.sin(t*.5)+1)/2)*H;
+        const sg=ctx.createLinearGradient(0,sy-24,0,sy+24);
+        sg.addColorStop(0,'transparent');sg.addColorStop(.5,'rgba(6,182,212,.45)');sg.addColorStop(1,'transparent');
+        ctx.fillStyle=sg;ctx.fillRect(0,sy-24,W,48);
+        bxs.forEach((b,bi)=>{
+          const a=Math.min(1,t*.4-bi*.6);if(a<=0)return;
+          const bx=b.x*W,by=b.y*H,bw=b.w*W,bh=b.h*H;
+          ctx.globalAlpha=a;ctx.strokeStyle=b.c+'cc';ctx.lineWidth=1.5;ctx.strokeRect(bx,by,bw,bh);
+          const cs=8;ctx.lineWidth=2.5;
+          [[bx,by,1,1],[bx+bw,by,-1,1],[bx,by+bh,1,-1],[bx+bw,by+bh,-1,-1]].forEach(([px,py,sx,sy2])=>{
+            ctx.beginPath();ctx.moveTo(px+sx*cs,py);ctx.lineTo(px,py);ctx.lineTo(px,py+sy2*cs);ctx.stroke();
+          });
+          ctx.fillStyle=b.c;ctx.fillRect(bx,by-16,bw*.6,14);
+          ctx.fillStyle='#fff';ctx.font='bold 9px monospace';ctx.fillText(`${b.l}`,bx+3,by-5);
+          ctx.globalAlpha=1;
+        });
+        /* metrics */
+        ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(0,H-36,W,36);
+        ['mAP: 0.94','FPS: 60','Recall: 93%'].forEach((txt,mi)=>{
+          ctx.fillStyle='rgba(6,182,212,.7)';ctx.font='9px monospace';ctx.fillText(txt,8+mi*110,H-14);
+        });
+        t+=.016;
+      });
+    }
+
+    else if(p.visual==='robot2dof'){
+      loop(()=>{
+        ctx.clearRect(0,0,W,H);ctx.fillStyle='#0a0a2e';ctx.fillRect(0,0,W,H);
+        const cx=W/2,cy=H*.7,L1=90,L2=65;
+        const a1=Math.sin(t*.4)*0.9+Math.PI/4;
+        const a2=Math.sin(t*.6+1)*1.1-0.4;
+        const x1=cx+Math.cos(a1)*L1,y1=cy-Math.sin(a1)*L1;
+        const x2=x1+Math.cos(a1+a2)*L2,y2=y1-Math.sin(a1+a2)*L2;
+        /* trace */
+        ctx.beginPath();
+        for(let i=0;i<100;i++){
+          const tt=t-.016*i;
+          const ta1=Math.sin(tt*.4)*0.9+Math.PI/4,ta2=Math.sin(tt*.6+1)*1.1-0.4;
+          const tx=cx+Math.cos(ta1)*L1+Math.cos(ta1+ta2)*L2;
+          const ty=cy-Math.sin(ta1)*L1-Math.sin(ta1+ta2)*L2;
+          i===0?ctx.moveTo(tx,ty):ctx.lineTo(tx,ty);
+        }
+        ctx.strokeStyle='rgba(167,139,250,.25)';ctx.lineWidth=1.5;ctx.stroke();
+        /* base line */
+        ctx.fillStyle='#2a1d6e';ctx.fillRect(cx-25,cy,50,8);
+        /* links */
+        ctx.strokeStyle='rgba(167,139,250,.85)';ctx.lineWidth=5;ctx.lineCap='round';
+        ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x1,y1);ctx.stroke();
+        ctx.strokeStyle='rgba(6,182,212,.8)';ctx.lineWidth=4;
+        ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+        /* joints */
+        [[cx,cy,'#7c3aed',10],[x1,y1,'#a78bfa',7],[x2,y2,'#06b6d4',6]].forEach(([px,py,col,r])=>{
+          ctx.beginPath();ctx.arc(px,py,r,0,Math.PI*2);ctx.fillStyle=col;ctx.fill();
+        });
+        /* angle labels */
+        ctx.fillStyle='rgba(167,139,250,.5)';ctx.font='10px monospace';
+        ctx.fillText(`θ₁=${(a1*180/Math.PI).toFixed(0)}°`,cx+14,cy-8);
+        ctx.fillText(`θ₂=${((a1+a2)*180/Math.PI).toFixed(0)}°`,x1+10,y1-6);
+        t+=.018;
+      });
+    }
+
+    else if(p.visual==='ur5'){
+      loop(()=>{
+        ctx.clearRect(0,0,W,H);ctx.fillStyle='#0a0a2e';ctx.fillRect(0,0,W,H);
+        /* 3D-ish UR5 arm */
+        const cx=W/2,cy=H*.72;
+        const angles=[
+          Math.sin(t*.3)*0.5,
+          Math.sin(t*.4+.5)*.6+0.3,
+          Math.sin(t*.35+1)*.4,
+          Math.sin(t*.5+2)*.5,
+          Math.sin(t*.45+.8)*.3,
+        ];
+        const segs=[[70,'#7c3aed'],[55,'#9f7aea'],[45,'#a78bfa'],[35,'#c4b5fd'],[25,'#06b6d4']];
+        let x=cx,y=cy,angle=Math.PI/2;
+        const joints=[[x,y]];
+        segs.forEach(([len],i)=>{
+          angle+=angles[i];
+          x+=Math.cos(angle)*len; y-=Math.sin(angle)*len;
+          joints.push([x,y]);
+        });
+        /* base */
+        ctx.fillStyle='#2a1d6e';ctx.fillRect(cx-20,cy,40,10);
+        segs.forEach(([,col],i)=>{
+          ctx.beginPath();ctx.moveTo(joints[i][0],joints[i][1]);ctx.lineTo(joints[i+1][0],joints[i+1][1]);
+          ctx.strokeStyle=col+'cc';ctx.lineWidth=5-i*.5;ctx.lineCap='round';ctx.stroke();
+        });
+        joints.forEach(([px,py],i)=>{
+          ctx.beginPath();ctx.arc(px,py,i===0?9:5,0,Math.PI*2);
+          ctx.fillStyle=['#7c3aed','#9f7aea','#a78bfa','#c4b5fd','#e9d5ff','#06b6d4'][i];ctx.fill();
+        });
+        ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px monospace';ctx.fillText('UR5 · 6-DOF',10,20);
+        ctx.fillText('PID Control Active',10,35);
+        t+=.016;
+      });
+    }
+
+    else if(p.visual==='ros'){
+      loop(()=>{
+        ctx.clearRect(0,0,W,H);ctx.fillStyle='#0a0a2e';ctx.fillRect(0,0,W,H);
+        /* ROS node graph */
+        const nodeData=[
+          {x:.2,y:.25,label:'/controller',col:'#7c3aed'},
+          {x:.5,y:.15,label:'/planner',col:'#9f7aea'},
+          {x:.8,y:.25,label:'/arm',col:'#a78bfa'},
+          {x:.35,y:.55,label:'/camera',col:'#06b6d4'},
+          {x:.65,y:.55,label:'/rviz',col:'#0891b2'},
+          {x:.5,y:.78,label:'/tf',col:'#f59e0b'},
+        ];
+        const edges=[[0,1],[1,2],[0,3],[2,4],[3,5],[4,5],[1,4]];
+        const ns=nodeData.map(n=>({...n,x:n.x*W,y:n.y*H}));
+        edges.forEach(([a,b])=>{
+          const p=(Math.sin(t*1.5+a*.7)*.5+.5);
+          ctx.beginPath();ctx.moveTo(ns[a].x,ns[a].y);ctx.lineTo(ns[b].x,ns[b].y);
+          ctx.strokeStyle=`rgba(167,139,250,${.1+p*.3})`;ctx.lineWidth=1+p;ctx.stroke();
+          /* packet dot */
+          const fx=ns[a].x+(ns[b].x-ns[a].x)*((t*.8+a*.3)%1);
+          const fy=ns[a].y+(ns[b].y-ns[a].y)*((t*.8+a*.3)%1);
+          ctx.beginPath();ctx.arc(fx,fy,3,0,Math.PI*2);ctx.fillStyle=ns[a].col;ctx.fill();
+        });
+        ns.forEach(n=>{
+          ctx.beginPath();ctx.arc(n.x,n.y,14,0,Math.PI*2);ctx.fillStyle=n.col+'33';ctx.fill();
+          ctx.beginPath();ctx.arc(n.x,n.y,9,0,Math.PI*2);ctx.fillStyle=n.col;ctx.fill();
+          ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='8px monospace';ctx.textAlign='center';
+          ctx.fillText(n.label.replace('/',''),n.x,n.y+23);
+        });
+        ctx.textAlign='left';
+        ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px monospace';ctx.fillText('ROS2 Node Graph · Live',10,20);
+        t+=.018;
+      });
+    }
+
+    else if(p.visual==='mpc'){
+      loop(()=>{
+        ctx.clearRect(0,0,W,H);ctx.fillStyle='#0a0a2e';ctx.fillRect(0,0,W,H);
+        /* two robots moving, coordination lines */
+        const robots=[
+          {ox:.3,oy:.4,phase:0,col:'#7c3aed'},
+          {ox:.7,oy:.4,phase:1.4,col:'#06b6d4'},
+          {ox:.5,oy:.72,phase:.7,col:'#a78bfa'},
+        ];
+        const rpos=robots.map(r=>({
+          x:(r.ox+Math.sin(t*.5+r.phase)*.15)*W,
+          y:(r.oy+Math.cos(t*.4+r.phase)*.12)*H,
+          col:r.col
+        }));
+        /* coordination links */
+        for(let i=0;i<rpos.length;i++) for(let j=i+1;j<rpos.length;j++){
+          ctx.beginPath();ctx.moveTo(rpos[i].x,rpos[i].y);ctx.lineTo(rpos[j].x,rpos[j].y);
+          ctx.strokeStyle='rgba(167,139,250,.2)';ctx.lineWidth=1;ctx.setLineDash([4,4]);ctx.stroke();ctx.setLineDash([]);
+        }
+        /* predicted horizon lines */
+        rpos.forEach((r,ri)=>{
+          ctx.beginPath();
+          for(let h=0;h<=8;h++){
+            const ht=t+h*.12;
+            const base=robots[ri];
+            const px=(base.ox+Math.sin(ht*.5+base.phase)*.15)*W;
+            const py=(base.oy+Math.cos(ht*.4+base.phase)*.12)*H;
+            h===0?ctx.moveTo(px,py):ctx.lineTo(px,py);
+          }
+          ctx.strokeStyle=r.col+'55';ctx.lineWidth=1.5;ctx.stroke();
+        });
+        rpos.forEach(r=>{
+          ctx.beginPath();ctx.arc(r.x,r.y,14,0,Math.PI*2);ctx.fillStyle=r.col+'33';ctx.fill();
+          ctx.beginPath();ctx.arc(r.x,r.y,9,0,Math.PI*2);ctx.fillStyle=r.col;ctx.fill();
+        });
+        /* labels */
+        ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px monospace';
+        ctx.fillText('DMPC · Multi-Robot Coordination',10,20);
+        ctx.fillText(`Horizon: 8 steps`,10,H-14);
+        t+=.018;
+      });
+    }
+
+    else if(p.visual==='mlpipe'){
+      loop(()=>{
+        ctx.clearRect(0,0,W,H);ctx.fillStyle='#08102a';ctx.fillRect(0,0,W,H);
+        /* pipeline stages */
+        const stages=['Data','Features','Model','Evaluate','Deploy'];
+        const sx=stages.map((_,i)=>40+i*(W-60)/4);
+        stages.forEach((s,i)=>{
+          const active=(t*.3%stages.length|0)===i;
+          const cx=sx[i],cy=H/2;
+          /* box */
+          ctx.fillStyle=active?'rgba(79,70,229,.4)':'rgba(79,70,229,.1)';
+          ctx.strokeStyle=active?'#818cf8':'rgba(79,70,229,.3)';ctx.lineWidth=1.5;
+          ctx.beginPath();ctx.roundRect(cx-28,cy-22,56,44,8);ctx.fill();ctx.stroke();
+          ctx.fillStyle=active?'#fff':'rgba(255,255,255,.4)';ctx.font=`${active?'bold ':''} 9px monospace`;
+          ctx.textAlign='center';ctx.fillText(s,cx,cy+4);
+          /* arrow */
+          if(i<stages.length-1){
+            const p2=(t*.8+i*.4)%1;
+            const ax=cx+28+p2*(sx[i+1]-28-(cx+28));
+            ctx.beginPath();ctx.arc(ax,cy,3,0,Math.PI*2);ctx.fillStyle='#818cf8';ctx.fill();
+            ctx.strokeStyle='rgba(129,140,248,.25)';ctx.lineWidth=1;
+            ctx.beginPath();ctx.moveTo(cx+28,cy);ctx.lineTo(sx[i+1]-28,cy);ctx.stroke();
+          }
+        });
+        /* metrics */
+        const metrics=['Accuracy','Precision','F1-Score'];
+        metrics.forEach((m,i)=>{
+          const v=.75+Math.sin(t*.3+i)*.15;
+          const barY=H*.72+i*26;
+          ctx.fillStyle='rgba(255,255,255,.2)';ctx.fillRect(40,barY,W-80,10);
+          ctx.fillStyle=i===0?'#818cf8':i===1?'#06b6d4':'#a78bfa';
+          ctx.fillRect(40,barY,(W-80)*v,10);
+          ctx.fillStyle='rgba(255,255,255,.45)';ctx.font='9px monospace';ctx.textAlign='left';
+          ctx.fillText(`${m}: ${(v*100).toFixed(1)}%`,40,barY-4);
+        });
+        ctx.textAlign='left';t+=.018;
+      });
+    }
+
+    else if(p.visual==='nn'){
+      loop(()=>{
+        ctx.clearRect(0,0,W,H);ctx.fillStyle='#08102a';ctx.fillRect(0,0,W,H);
+        const layers=[4,6,6,5,1];
+        const lx=layers.map((_,i)=>50+(i/(layers.length-1))*(W-100));
+        const nds=layers.map((n,li)=>Array.from({length:n},(_,ni)=>({x:lx[li],y:H/2+(ni-(n-1)/2)*(H/(n+1.2))})));
+        for(let li=0;li<nds.length-1;li++)
+          for(const a of nds[li]) for(const b of nds[li+1]){
+            const p=Math.sin(t*2-li)*.5+.5;
+            ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+            ctx.strokeStyle=`rgba(79,70,229,${.08+p*.25})`;ctx.lineWidth=.9;ctx.stroke();
+          }
+        nds.forEach((layer,li)=>layer.forEach(n=>{
+          const p=Math.sin(t*2.5+li*.8+n.y*.04)*.5+.5;
+          const r=6+p*4;
+          const cols=['#818cf8','#6366f1','#4f46e5','#3730a3','#312e81'];
+          const g=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,r*1.5);
+          g.addColorStop(0,cols[li]+'ff');g.addColorStop(1,cols[li]+'00');
+          ctx.beginPath();ctx.arc(n.x,n.y,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
+          ctx.beginPath();ctx.arc(n.x,n.y,r*.5,0,Math.PI*2);ctx.fillStyle=cols[li];ctx.fill();
+        }));
+        ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='10px monospace';ctx.textAlign='left';
+        ctx.fillText('Torque ID · B.Sc. Thesis · Top 5%',8,20);
+        t+=.02;
+      });
+    }
+
+    else if(p.visual==='tf'){
+      loop(()=>{
+        ctx.clearRect(0,0,W,H);ctx.fillStyle='#08102a';ctx.fillRect(0,0,W,H);
+        /* two robot models side by side */
+        ['Omni-Robot','2-DOF Arm'].forEach((lbl,ri)=>{
+          const bx=ri===0?30:W/2+10,bw=W/2-40;
+          const by=50;
+          ctx.strokeStyle='rgba(79,70,229,.3)';ctx.lineWidth=1;
+          ctx.beginPath();ctx.roundRect(bx,by,bw,H-90,8);ctx.stroke();
+          ctx.fillStyle='rgba(79,70,229,.07)';ctx.fill();
+          ctx.fillStyle='rgba(255,255,255,.4)';ctx.font='bold 9px monospace';ctx.textAlign='center';
+          ctx.fillText(lbl,bx+bw/2,by+14);
+          /* mini loss curve */
+          ctx.beginPath();
+          for(let x2=0;x2<bw-20;x2++){
+            const loss=0.6*Math.exp(-x2*.04)+.05+Math.sin(x2*.3+t*2)*.02;
+            x2===0?ctx.moveTo(bx+10+x2,by+bw*.8-loss*60):ctx.lineTo(bx+10+x2,by+bw*.8-loss*60);
+          }
+          ctx.strokeStyle=ri===0?'#4f46e5':'#06b6d4';ctx.lineWidth=1.5;ctx.stroke();
+          /* PID label */
+          const pidY=by+bw*.8+20;
+          ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='9px monospace';
+          ctx.fillText('PID closed-loop ✓',bx+bw/2,pidY+10);
+        });
+        ctx.textAlign='left';t+=.02;
+      });
+    }
+
+    else if(p.visual==='plc'){
+      loop(()=>{
+        ctx.clearRect(0,0,W,H);ctx.fillStyle='#0a140a';ctx.fillRect(0,0,W,H);
+        /* Ladder Logic rungs */
+        const rungs=[
+          {contacts:[{type:'NO',x:.15},{type:'NC',x:.35}],coil:'Motor',state:Math.sin(t*.5)>.2},
+          {contacts:[{type:'NO',x:.15},{type:'NO',x:.35}],coil:'Pump',state:Math.sin(t*.4+1)>.1},
+          {contacts:[{type:'NC',x:.15}],coil:'Alarm',state:Math.cos(t*.6)>.4},
+        ];
+        const railX=20,railX2=W-20;
+        ctx.strokeStyle='rgba(16,185,129,.5)';ctx.lineWidth=3;
+        ctx.beginPath();ctx.moveTo(railX,30);ctx.lineTo(railX,H-30);ctx.stroke();
+        ctx.beginPath();ctx.moveTo(railX2,30);ctx.lineTo(railX2,H-30);ctx.stroke();
+        rungs.forEach((r,i)=>{
+          const ry=65+i*75;
+          ctx.strokeStyle=r.state?'rgba(16,185,129,.8)':'rgba(16,185,129,.2)';ctx.lineWidth=1.5;
+          ctx.beginPath();ctx.moveTo(railX,ry);ctx.lineTo(railX2,ry);ctx.stroke();
+          r.contacts.forEach(c=>{
+            const cx2=c.x*W;
+            ctx.strokeStyle=r.state?'#10b981':'rgba(16,185,129,.3)';ctx.lineWidth=2;
+            ctx.beginPath();ctx.moveTo(cx2-12,ry);ctx.lineTo(cx2-12,ry-14);ctx.stroke();
+            ctx.beginPath();ctx.moveTo(cx2+12,ry);ctx.lineTo(cx2+12,ry-14);ctx.stroke();
+            if(c.type==='NC'){ctx.beginPath();ctx.moveTo(cx2-14,ry-14);ctx.lineTo(cx2+14,ry+2);ctx.stroke()}
+            ctx.fillStyle=r.state?'rgba(16,185,129,.2)':'rgba(16,185,129,.05)';
+            ctx.fillRect(cx2-14,ry-16,28,18);
+          });
+          /* coil */
+          ctx.beginPath();ctx.arc(railX2-30,ry,12,0,Math.PI*2);
+          ctx.strokeStyle=r.state?'#10b981':'rgba(16,185,129,.3)';ctx.lineWidth=2;ctx.stroke();
+          if(r.state){ctx.fillStyle='rgba(16,185,129,.25)';ctx.fill()}
+          ctx.fillStyle=r.state?'#10b981':'rgba(255,255,255,.2)';ctx.font='8px monospace';ctx.textAlign='center';
+          ctx.fillText(r.coil,railX2-30,ry+22);
+        });
+        ctx.textAlign='left';ctx.fillStyle='rgba(16,185,129,.4)';ctx.font='10px monospace';
+        ctx.fillText('Siemens S7 · Ladder Logic (LAD)',10,20);t+=.02;
+      });
+    }
+
+    else if(p.visual==='rfid'){
+      loop(()=>{
+        ctx.clearRect(0,0,W,H);ctx.fillStyle='#0a0a0a';ctx.fillRect(0,0,W,H);
+        /* ATmega chip center */
+        const cx=W/2,cy=H/2;
+        ctx.fillStyle='#1a1a1a';ctx.strokeStyle='rgba(217,119,6,.4)';ctx.lineWidth=1.5;
+        ctx.beginPath();ctx.roundRect(cx-35,cy-35,70,70,6);ctx.fill();ctx.stroke();
+        ctx.fillStyle='rgba(217,119,6,.7)';ctx.font='bold 9px monospace';ctx.textAlign='center';
+        ctx.fillText('ATmega8',cx,cy-6);ctx.fillText('MCU',cx,cy+8);
+        /* RFID waves */
+        for(let r=1;r<=4;r++){
+          const rr=r*22+Math.sin(t*2)*4;
+          const a=Math.max(0,1-r*.22-((t*.5)%1)*.4);
+          ctx.beginPath();ctx.arc(100,cy,rr,-.8,.8);
+          ctx.strokeStyle=`rgba(217,119,6,${a*.7})`;ctx.lineWidth=1.5;ctx.stroke();
+        }
+        /* peripherals */
+        const perips=[
+          {x:.8,y:.2,lbl:'LCD',col:'#06b6d4'},{x:.8,y:.5,lbl:'Relay',col:'#10b981'},
+          {x:.8,y:.78,lbl:'LED',col:'#f59e0b'},{x:.15,y:.75,lbl:'Buzzer',col:'#a78bfa'},
+        ];
+        perips.forEach(p2=>{
+          const px=p2.x*W,py=p2.y*H;
+          ctx.strokeStyle=p2.col+'55';ctx.lineWidth=1;ctx.setLineDash([3,3]);
+          ctx.beginPath();ctx.moveTo(cx+(px>cx?35:-35),cy);ctx.lineTo(px,py);ctx.stroke();ctx.setLineDash([]);
+          ctx.fillStyle=p2.col+'33';ctx.strokeStyle=p2.col+'88';ctx.lineWidth=1.2;
+          ctx.beginPath();ctx.roundRect(px-18,py-12,36,24,5);ctx.fill();ctx.stroke();
+          ctx.fillStyle=p2.col;ctx.font='9px monospace';ctx.textAlign='center';ctx.fillText(p2.lbl,px,py+4);
+        });
+        /* access indicator */
+        const granted=Math.sin(t*.7)>.2;
+        ctx.fillStyle=granted?'rgba(16,185,129,.2)':'rgba(239,68,68,.2)';
+        ctx.strokeStyle=granted?'#10b981':'#ef4444';ctx.lineWidth=1.5;
+        ctx.beginPath();ctx.roundRect(W/2-40,H-38,80,26,6);ctx.fill();ctx.stroke();
+        ctx.fillStyle=granted?'#10b981':'#ef4444';ctx.font='bold 9px monospace';ctx.textAlign='center';
+        ctx.fillText(granted?'ACCESS GRANTED':'ACCESS DENIED',W/2,H-21);
+        ctx.textAlign='left';t+=.02;
+      });
+    }
+
+    else if(p.visual==='ultrasonic'){
+      loop(()=>{
+        ctx.clearRect(0,0,W,H);ctx.fillStyle='#06080f';ctx.fillRect(0,0,W,H);
+        /* arduino board */
+        ctx.fillStyle='#00431e';ctx.strokeStyle='rgba(0,200,80,.3)';ctx.lineWidth=1.5;
+        ctx.beginPath();ctx.roundRect(20,H/2-30,80,60,6);ctx.fill();ctx.stroke();
+        ctx.fillStyle='rgba(0,200,80,.7)';ctx.font='8px monospace';ctx.textAlign='center';
+        ctx.fillText('Arduino',60,H/2-10);ctx.fillText('UNO',60,H/2+6);
+        /* ultrasonic sensor */
+        ctx.fillStyle='#1a1a2e';ctx.strokeStyle='rgba(6,182,212,.4)';ctx.lineWidth=1.5;
+        ctx.beginPath();ctx.roundRect(W-110,H/2-20,70,40,6);ctx.fill();ctx.stroke();
+        ctx.fillStyle='rgba(6,182,212,.7)';ctx.font='8px monospace';ctx.textAlign='center';
+        ctx.fillText('HC-SR04',W-75,H/2-5);ctx.fillText('Ultrasonic',W-75,H/2+8);
+        /* connection wires */
+        ['Trig','Echo','VCC','GND'].forEach((w,i)=>{
+          const wy=H/2-15+i*12;
+          ctx.strokeStyle=['#ef4444','#3b82f6','#f59e0b','#6b7280'][i]+'99';ctx.lineWidth=1;
+          ctx.beginPath();ctx.moveTo(100,wy);ctx.lineTo(W-110,wy);ctx.stroke();
+        });
+        /* ultrasonic pulses */
+        for(let r=1;r<=5;r++){
+          const rr=r*20+((t*60)%20);
+          const fade=1-rr/120;if(fade<=0)continue;
+          ctx.beginPath();ctx.arc(W-75,H/2,rr,-Math.PI/3,Math.PI/3);
+          ctx.strokeStyle=`rgba(6,182,212,${fade*.6})`;ctx.lineWidth=1.5;ctx.stroke();
+        }
+        /* obstacle */
+        const dist=140+Math.sin(t*.4)*60;
+        const ox=Math.min(dist,W-20);
+        ctx.fillStyle='rgba(239,68,68,.4)';ctx.strokeStyle='rgba(239,68,68,.6)';ctx.lineWidth=2;
+        ctx.beginPath();ctx.roundRect(ox-8,H/2-25,16,50,4);ctx.fill();ctx.stroke();
+        /* distance indicator */
+        ctx.fillStyle='rgba(255,255,255,.15)';ctx.fillRect(20,H-40,W-40,28);
+        const pct=(dist-80)/100;
+        ctx.fillStyle=dist<160?'#ef4444':'#10b981';
+        ctx.fillRect(20,H-40,(W-40)*Math.min(1,pct),28);
+        ctx.fillStyle='#fff';ctx.font='bold 10px monospace';ctx.textAlign='center';
+        ctx.fillText(`Distance: ${dist.toFixed(0)} cm ${dist<160?'⚠ OBSTACLE':'✓ CLEAR'}`,W/2,H-22);
+        ctx.textAlign='left';t+=.018;
+      });
     }
   });
-}, { threshold: 0.12 });
+}
 
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-document.querySelectorAll('[data-target]').forEach(el => {
-  const io = new IntersectionObserver(entries => {
-    if (entries[0].isIntersecting) { animateCounter(el); io.disconnect(); }
-  }, { threshold: .5 });
-  io.observe(el);
-});
+/* ════════════════ SCROLL REVEAL ════════════════ */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* ════════════════ BOOT ════════════════ */
+initCatVisuals();
 </script>
 </body>
 </html>
