@@ -53,14 +53,9 @@ nav{
 .nav-gh:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(15,23,42,.25)}
 
 /* ── VIEWS ── */
-.view{display:none;min-height:100vh;padding-top:64px}
-.view.active{display:block}
-
-/* ── HERO ── */
-#hero-view{
-  display:flex;flex-direction:column;
-  background:var(--bg);
-}
+.view{display:none;padding-top:64px}
+#hero-view.active{display:flex;flex-direction:column;min-height:100vh;background:var(--bg)}
+#projects-view.active{display:block;min-height:100vh}
 .hero{
   min-height:92vh;display:flex;flex-direction:column;
   align-items:center;justify-content:center;
@@ -583,11 +578,10 @@ function renderProjects(cat){
 
   header.innerHTML=`
     <div>
-      <div class="cat-hero-badge" style="background:${cat.light};color:${cat.color}">Category 0${cat.id}</div>
+      <div class="cat-hero-badge" style="background:${cat.light};color:${cat.color}">Category 0${cat.id} &nbsp;·&nbsp; ${cat.projects.length} Project${cat.projects.length>1?'s':''}</div>
       <h2>${cat.label}</h2>
       <p>${cat.desc}</p>
     </div>
-    <div style="font-family:'Space Grotesk',sans-serif;font-size:3rem;font-weight:700;opacity:.08">${cat.projects.length}</div>
   `;
 
   list.innerHTML = cat.projects.map((p,i)=>`
