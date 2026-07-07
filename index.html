@@ -287,7 +287,7 @@ footer{
 
 <!-- NAV -->
 <nav>
-  <div class="nav-logo" onclick="showHero()">AutoRobo by MJ</div>
+  <div class="nav-logo" onclick="location.hash=''">AutoRobo by MJ</div>
   <div class="nav-right">
     <button class="nav-back" id="nav-back" onclick="showHero()">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg>
@@ -537,22 +537,44 @@ const CATEGORIES = [
 ];
 
 /* ════════════════ ROUTING ════════════════ */
+const SLUGS = {
+  1:'perception-and-computer-vision',
+  2:'motion-planning-and-control',
+  3:'system-id-and-machine-learning',
+  4:'embedded-hardware-integration'
+};
+const SLUG_TO_ID = Object.fromEntries(Object.entries(SLUGS).map(([k,v])=>[v,+k]));
+
 function showHero(){
-  document.getElementById('hero-view').classList.add('active');
-  document.getElementById('projects-view').classList.remove('active');
-  document.getElementById('nav-back').classList.remove('visible');
-  window.scrollTo({top:0,behavior:'smooth'});
+  location.hash = '';
 }
 
 function openCategory(id){
-  const cat = CATEGORIES.find(c=>c.id===id);
-  renderProjects(cat);
-  document.getElementById('hero-view').classList.remove('active');
-  document.getElementById('projects-view').classList.add('active');
-  document.getElementById('nav-back').classList.add('visible');
-  window.scrollTo({top:0,behavior:'instant'});
-  setTimeout(()=>launchProjectVisuals(cat),120);
+  location.hash = SLUGS[id];
 }
+
+function applyRoute(){
+  killLoops();
+  const hash = location.hash.replace('#','');
+  const id = SLUG_TO_ID[hash];
+  if(id){
+    const cat = CATEGORIES.find(c=>c.id===id);
+    renderProjects(cat);
+    document.getElementById('hero-view').classList.remove('active');
+    document.getElementById('projects-view').classList.add('active');
+    document.getElementById('nav-back').classList.add('visible');
+    window.scrollTo({top:0,behavior:'instant'});
+    setTimeout(()=>launchProjectVisuals(cat),120);
+  } else {
+    document.getElementById('hero-view').classList.add('active');
+    document.getElementById('projects-view').classList.remove('active');
+    document.getElementById('nav-back').classList.remove('visible');
+    window.scrollTo({top:0,behavior:'instant'});
+    initCatVisuals();
+  }
+}
+
+window.addEventListener('hashchange', applyRoute);
 
 /* ════════════════ RENDER PROJECTS ════════════════ */
 function renderProjects(cat){
@@ -1223,7 +1245,7 @@ const observer=new IntersectionObserver(entries=>{
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
 /* ════════════════ BOOT ════════════════ */
-initCatVisuals();
+applyRoute();
 </script>
 </body>
 </html>
